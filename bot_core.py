@@ -210,11 +210,11 @@ def gen_generate_device_info():
     }
 
 def gen_generate_password():
-    return f"Chhetri_{random.randint(100000, 999999)}"
+    return f"Zesty_{random.randint(100000, 999999)}"
 
 def gen_generate_name():
     korean_letters = ''.join(chr(random.randint(0xAC00, 0xD7A3)) for _ in range(5))
-    return "Chhetri_" + korean_letters
+    return "Zesty_" + korean_letters
 
 def gen_generate_datadome():
     length = random.randint(150, 200)
