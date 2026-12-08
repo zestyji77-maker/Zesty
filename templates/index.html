@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Zesty Bot Web — Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#06080d;--p:#0c111a;--p2:#121926;--line:rgba(148,163,184,.14);--t:#e8eef8;--m:#8b9bb4;--cyan:#2dd4bf;--blue:#38bdf8;--lime:#4ade80;--amber:#fbbf24;--rose:#fb7185;--vio:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(900px 400px at 10% -10%,rgba(45,212,191,.12),transparent),radial-gradient(700px 360px at 100% 0,rgba(56,189,248,.1),transparent),var(--bg);color:var(--t);font-family:"Space Grotesk",system-ui,sans-serif}
+.shell{max-width:1100px;margin:0 auto;padding:18px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(12,17,26,.9);margin-bottom:14px}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#041018}
+.title{font-weight:700}
+.sub{font-size:11px;color:var(--m);margin-top:2px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:700;color:var(--lime)}
+.badge b{width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.off{color:var(--m)}.badge.err{color:var(--rose)}.badge.run{color:var(--lime)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.head{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.body{padding:14px}
+label{display:block;font-size:11px;color:var(--m);font-weight:700;margin:10px 0 6px}
+input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0a1220;color:var(--t);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:#111827;color:var(--t);border-radius:11px;padding:10px 12px;cursor:pointer;font-size:12px;font-weight:700;display:inline-flex;gap:7px;align-items:center}
+.btn:hover{border-color:rgba(45,212,191,.35)}
+.btn.go{background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#041018;border:0}
+.btn.stop{color:var(--rose);border-color:rgba(251,113,133,.35)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{padding:12px;border-radius:14px;background:var(--p);border:1px solid var(--line)}
+.stat span{display:block;font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-weight:700}
+.stat strong{font-size:20px}
+.console{height:360px;overflow:auto;background:#05080f;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1.55}
+.line{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.03);color:var(--m)}
+.line.success{color:#86efac}.line.error{color:#fda4af}.line.warning{color:#fde68a}.line.info{color:#93c5fd}
+.acc{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--p2);margin-bottom:8px;font-size:12px}
+.acc code{font-family:"IBM Plex Mono",monospace;color:var(--cyan)}
+.login{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;padding:20px}
+.card{width:min(400px,100%);padding:28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#0d1420,#090e16)}
+.card h1{text-align:center;font-size:22px;margin:8px 0 4px}
+.card p{text-align:center;color:var(--m);font-size:12px;margin-bottom:16px}
+.hide{display:none !important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <div class="card">
+    <div style="width:54px;height:54px;border-radius:16px;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#041018"><i class="fa-solid fa-bolt"></i></div>
+    <h1>Zesty Bot Web</h1>
+    <p>Railway squad control · access key required</p>
+    <input id="key" type="password" placeholder="ACCESS KEY" style="margin-bottom:10px">
+    <button class="btn go" style="width:100%;justify-content:center" onclick="enter()"><i class="fa-solid fa-right-to-bracket"></i> Enter</button>
+    <div id="login-err" style="color:var(--rose);text-align:center;font-size:12px;margin-top:8px;min-height:16px"></div>
+  </div>
+</div>
+
+<div class="shell hide" id="app">
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <div class="title">Zesty Bot Web</div>
+        <div class="sub">Squad auto-play control center</div>
+      </div>
+    </div>
+    <div class="badge off" id="live"><b></b><span id="live-text">IDLE</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Status</span><strong id="s-status">idle</strong></div>
+    <div class="stat"><span>Accounts</span><strong id="s-acc">0</strong></div>
+    <div class="stat"><span>Uptime</span><strong id="s-up">—</strong></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="head"><span><i class="fa-solid fa-sliders"></i> Config</span></div>
+      <div class="body">
+        <div class="row">
+          <div>
+            <label>Region</label>
+            <select id="region">
+              <option>BD</option><option>IND</option><option>SG</option><option>TH</option>
+              <option>ID</option><option>VN</option><option>PK</option><option>BR</option><option>US</option>
+            </select>
+          </div>
+          <div>
+            <label>Bot count</label>
+            <input id="count" type="number" min="1" max="20" value="4">
+          </div>
+        </div>
+        <label>Clan ID</label>
+        <input id="clan" placeholder="Clan ID">
+        <div class="btns">
+          <button class="btn" onclick="saveCfg()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+          <button class="btn go" onclick="startBot()"><i class="fa-solid fa-play"></i> Start</button>
+          <button class="btn stop" onclick="stopBot()"><i class="fa-solid fa-stop"></i> Stop</button>
+          <button class="btn" onclick="resetAll()"><i class="fa-solid fa-trash"></i> Reset</button>
+        </div>
+      </div>
+      <div class="head"><span><i class="fa-solid fa-users"></i> Accounts</span><button class="btn" onclick="refresh()">Refresh</button></div>
+      <div class="body" id="accs"><div style="color:var(--m);font-size:12px">No accounts yet</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="head">
+        <span><i class="fa-solid fa-terminal"></i> Live logs</span>
+        <button class="btn" onclick="clearLogs()"><i class="fa-solid fa-broom"></i></button>
+      </div>
+      <div class="console" id="console"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY_DEFAULT = "zestyx64";
+let accessKey = "";
+let startedAt = null;
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function enter(){
+  const k = (document.getElementById("key").value||"").trim();
+  if(k !== KEY_DEFAULT){ document.getElementById("login-err").textContent = "Invalid key"; return; }
+  accessKey = k;
+  document.getElementById("login").classList.add("hide");
+  document.getElementById("app").classList.remove("hide");
+  refresh();
+  setInterval(refresh, 2500);
+}
+async function refresh(){
+  try{
+    const r = await fetch("/api/state", {cache:"no-store"});
+    const d = await r.json();
+    if(!d.ok) return;
+    document.getElementById("s-status").textContent = d.status || "idle";
+    document.getElementById("s-acc").textContent = d.account_count || 0;
+    startedAt = d.started_at;
+    const live = document.getElementById("live");
+    const lt = document.getElementById("live-text");
+    live.className = "badge " + (d.running ? "run" : (d.status==="error"?"err":"off"));
+    lt.textContent = (d.status||"idle").toUpperCase();
+    if(d.config){
+      document.getElementById("region").value = d.config.region || "BD";
+      document.getElementById("clan").value = d.config.clan_id || "";
+      document.getElementById("count").value = d.config.bot_count || 4;
+    }
+    const box = document.getElementById("accs");
+    if(!d.accounts || !d.accounts.length) box.innerHTML = '<div style="color:var(--m);font-size:12px">No accounts yet</div>';
+    else box.innerHTML = d.accounts.map((a,i)=>{
+      const uid = a.uid || a[0] || ""; const pw = a.password || a[1] || "";
+      return `<div class="acc">#${i+1} <code>${esc(uid)}</code><div style="color:var(--m);margin-top:4px">pwd <code>${esc(pw)}</code></div></div>`;
+    }).join("");
+    const c = document.getElementById("console");
+    const logs = d.logs || [];
+    c.innerHTML = logs.map(l=>`<div class="line ${esc(l.level||"info")}">[${esc(l.time)}] ${esc(l.msg)}</div>`).join("");
+    c.scrollTop = 1e9;
+  }catch(e){}
+}
+async function saveCfg(){
+  const body = {
+    region: document.getElementById("region").value,
+    clan_id: document.getElementById("clan").value.trim(),
+    bot_count: +document.getElementById("count").value || 4,
+  };
+  await fetch("/api/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  refresh();
+}
+async function startBot(){
+  await saveCfg();
+  const body = {
+    key: accessKey || KEY_DEFAULT,
+    region: document.getElementById("region").value,
+    clan_id: document.getElementById("clan").value.trim(),
+    bot_count: +document.getElementById("count").value || 4,
+  };
+  const r = await fetch("/api/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const d = await r.json();
+  if(!d.ok) alert(d.error||d.message||"start failed");
+  refresh();
+}
+async function stopBot(){ await fetch("/api/stop",{method:"POST"}); refresh(); }
+async function resetAll(){ if(!confirm("Clear accounts + stop bots?")) return; await fetch("/api/reset",{method:"POST"}); refresh(); }
+async function clearLogs(){ await fetch("/api/logs/clear",{method:"POST"}); refresh(); }
+setInterval(()=>{
+  if(!startedAt){ document.getElementById("s-up").textContent = "—"; return; }
+  const sec = Math.max(0, Math.floor(Date.now()/1000 - startedAt));
+  const h = String(Math.floor(sec/3600)).padStart(2,"0");
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,"0");
+  const s = String(sec%60).padStart(2,"0");
+  document.getElementById("s-up").textContent = `${h}:${m}:${s}`;
+},1000);
+document.getElementById("key").addEventListener("keydown", e=>{ if(e.key==="Enter") enter(); });
+</script>
+</body>
+</html>
