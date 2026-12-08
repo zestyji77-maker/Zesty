@@ -23,8 +23,8 @@ DEFAULT_CONFIG = {
     "region": "BD",
     "clan_id": "3107973860",
     "bot_count": 4,
-    "access_key": "zestyx64",
-    "bio_text": "[B][C][00FF00]YT, TT & TG: @zestyji",
+    "access_key": "chhetri",
+    "bio_text": "[B][C][00FF00]GG msg @chhetri_exe",
 }
 
 state = {
@@ -392,7 +392,7 @@ def api_reset():
 
 load_config()
 load_accounts()
-push_log("Zesty Bot Web ready", "success")
+push_log("Chhetri Bot Web ready", "success")
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8535"))
