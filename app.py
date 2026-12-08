@@ -23,8 +23,8 @@ DEFAULT_CONFIG = {
     "region": "BD",
     "clan_id": "3107973860",
     "bot_count": 4,
-    "access_key": "chhetri",
-    "bio_text": "[B][C][00FF00]GG msg @chhetri_exe",
+    "access_key": "zestyx64",
+    "bio_text": "[B][C][00FF00]GG msg @zestyji",
 }
 
 state = {
