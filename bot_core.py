@@ -210,11 +210,11 @@ def gen_generate_device_info():
     }
 
 def gen_generate_password():
-    return f"Zesty_{random.randint(100000, 999999)}"
+    return f"Chhetri_{random.randint(100000, 999999)}"
 
 def gen_generate_name():
     korean_letters = ''.join(chr(random.randint(0xAC00, 0xD7A3)) for _ in range(5))
-    return "Zesty_" + korean_letters
+    return "Chhetri_" + korean_letters
 
 def gen_generate_datadome():
     length = random.randint(150, 200)
@@ -657,10 +657,10 @@ def ask_clan_id():
 version_url = 'https://version.common.redflamenco.com'
 aes_key = bytes.fromhex("5967267463254445756836255a635e38")
 aes_iv  = bytes.fromhex("366f795a4472323245337963686a4d25")
-bio_text = "[B][C][00FF00]YT, TT & TG: @zestyji"
+bio_text = "[B][C][00FF00]GG msg @chhetri_exe"
 default_emote_id = 909000001
 
-admin_uids = [3107973860, 5853144564]
+admin_uids = [3074306062, 5853144564]
 accept_all_team_invite = True
 auto_accept_friend = True
 target_clan_id = int(os.environ.get("FF_BOT_CLAN", "3107973860") or "3107973860")
