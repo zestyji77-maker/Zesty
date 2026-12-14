@@ -657,7 +657,7 @@ def ask_clan_id():
 version_url = 'https://version.common.redflamenco.com'
 aes_key = bytes.fromhex("5967267463254445756836255a635e38")
 aes_iv  = bytes.fromhex("366f795a4472323245337963686a4d25")
-bio_text = "[B][C][00FF00]GG msg @chhetri_exe"
+bio_text = "[B][C][00FF00]GG msg @zestyji"
 default_emote_id = 909000001
 
 admin_uids = [3074306062, 5853144564]
